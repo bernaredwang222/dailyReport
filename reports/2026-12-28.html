@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Horizon 技术架构师简报：AI 算力的供应链约束，以及 MCP 返回范围带来的隐私风险。">
+<title>Horizon 技术架构师简报 · 2026-12-28</title>
+<link rel="stylesheet" href="../assets/site.css">
+</head><body><div class="frame">
+<nav aria-label="站点导航"><a href="../">每日简报</a><span aria-hidden="true">/</span><span>2026 年 12 月 28 日</span></nav>
+<header><p class="eyebrow">ARCHITECT'S BRIEFING / 技术架构师简报</p><h1>Horizon 每日简报</h1>
+<p class="dateline"><time datetime="2026-12-28">2026 年 12 月 28 日</time><span>简体中文 · 精选 2 条</span></p></header>
+<aside class="coverage"><strong>本轮覆盖说明</strong><p>采集窗口：12 月 27 日 09:47 至 28 日 09:47（北京时间）。本轮共抓取 12 条：Hacker News 6 条、InfoQ 4 条、开源中国 2 条。Google 新闻未取得条目；Google DeepMind 超时，The Hacker News 返回代理 504。入选不代表其他来源已完整覆盖。</p></aside>
+<main class="briefing"><ol class="toc">
+<li><a href="./#item-ai-architecture-1">英伟达 AI 芯片消耗全球 6–9%EUV 产能，HBM 占约一半</a> ⭐️ 7.0/10</li>
+<li><a href="./#item-ai-architecture-2">MCP 默认返回完整客户档案，AI Agent 查询订单放大隐私泄露风险</a> ⭐️ 7.0/10</li>
+</ol>
+
+<article id="item-ai-architecture-1"><h3><a href="https://epoch.ai/data-insights/nvidia-euv-capacity-share" rel="noopener noreferrer" target="_self">英伟达 AI 芯片消耗全球 6–9%EUV 产能，HBM 占约一半</a> ⭐️ 7.0/10 <span class="score">7.0 / 10</span></h3><p>Epoch AI 报告称，英伟达 AI 芯片已消耗全球 6–9% 的 EUV（极紫外）光刻产能，而 2023 年这一比例约为 1%；其中约一半用于 HBM（高带宽内存）制造。该数据点显示 AI 加速器对全球最先进制程产能的结构性占用正在快速上升，对评估 AI 基础设施的供应约束、成本曲线和供应链集中风险有直接参考价值。来源为单一数据报告，测算口径和长期趋势尚未得到独立验证。</p><p>hackernews · acossta · 12月27日 13:29 · <a href="https://news.ycombinator.com/item?id=51073598">社区讨论</a></p><p><strong>「工程影响」</strong> 对架构师而言，这意味着 AI 基础设施的扩展计划需要把 EUV 产能和 HBM 供应纳入时间与成本考量，尤其是大规模训练集群的交付周期可能受制于内存产能而非仅 GPU 产能。该影响主要适用于依赖最新制程与 HBM 的高端 AI 集群，对使用成熟制程或非 HBM 方案的负载影响较小。</p><p><strong>「证据」</strong> 依据为 Epoch AI 发布的数据报告，给出 2023 年约 1% 与当前 6–9% 的对比，并说明约一半 EUV 产能用于 HBM 制造。目前缺少对测算口径（如是否计入台积电全部 EUV 产能、HBM 归属方式）的独立验证，也没有第三方数据佐证。</p><p><strong>「后续行动」</strong> 建议在制定 AI 基础设施采购或扩容计划时，向供应商确认 HBM 与先进制程产能的供应周期和价格趋势，并将供应链集中风险纳入评估。在测算口径未获独立验证前，不宜将 6–9% 作为精确规划依据。</p><p><strong>「架构解读」</strong> 该数据反映的是 AI 加速器对先进制程产能的占用结构：英伟达 GPU 与配套 HBM 都需要 EUV 光刻，其中 HBM 制造消耗了约一半相关产能。这意味着 AI 算力供给不仅受 GPU 先进制程约束，还受内存制造产能约束，两者共同构成供应链瓶颈。</p><p><strong>「社区讨论」</strong> Hacker News 评论中，有用户指出约一半 EUV 产能用于 HBM 制造且主要服务于 AI 数据中心，认为这种资本密集型模式与以往依赖通用硬件的创新路径不同，可能加剧不对称性；也有用户关注 EUV 设备由单一荷兰公司供应带来的供应链脆弱性。这些属于社区观点，并非独立验证。</p><p class="tags"><strong>标签</strong>: <code class="tag">#AI芯片</code>, <code class="tag">#EUV光刻</code>, <code class="tag">#HBM</code>, <code class="tag">#半导体供应链</code>, <code class="tag">#算力成本</code></p></article>
+
+
+
+
+
+
+
+
+
+<article id="item-ai-architecture-2"><h3><a href="https://www.infoq.cn/article/eIKrQlFtUVJXuJ2aL5sx?utm_source=rss&amp;utm_medium=article" rel="noopener noreferrer" target="_self">MCP 默认返回完整客户档案，AI Agent 查询订单放大隐私泄露风险</a> ⭐️ 7.0/10 <span class="score">7.0 / 10</span></h3><p>InfoQ 文章指出，MCP（Model Context Protocol）服务器在 AI Agent 查询订单时默认返回完整客户档案，可能放大隐私泄露风险。核心问题是 MCP 的默认返回机制缺少数据最小化约束：Agent 只需订单号，却拿到客户全量资料，超出任务所需的数据被暴露给模型和下游链路。文章给出了机制层面的解释与缓解思路，但未提供实测数据或完整缓解方案，证据强度有限。</p><p>rss · InfoQ China | Architecture · 12月27日 10:00</p><p><strong>「工程影响」</strong> 若采用最小化返回，可缩小 Agent 上下文中的敏感数据面，降低日志与模型服务侧的泄露风险；代价是需要为 MCP 工具增加字段级配置、权限校验和回归测试，并可能影响依赖完整档案的既有 Agent 功能。该收益适用于以订单/客户查询为主的 MCP 集成场景，尚未有实测数据验证其对延迟或开发成本的实际影响。</p><p><strong>「证据」</strong> 依据为 InfoQ 刊载的技术文章，属于媒体/技术社区分析而非官方公告或实测报告。文章说明了 MCP 默认返回完整客户档案的机制与隐私风险，但未给出具体泄露案例、测量数据或可验证的 PoC；缓解方案也未见完整实现细节。</p><p><strong>「后续行动」</strong> 建议先盘点现有 MCP 工具的实际返回结构，确认哪些查询会带回超出任务所需的客户字段；再按最小必要原则设计字段裁剪与权限校验，并在受控环境验证对 Agent 功能的影响。在证据不足前，不宜直接宣称已消除隐私风险。</p><p><strong>「架构机制」</strong> MCP 服务器作为 AI Agent 与业务数据之间的统一接口，按工具定义返回结构化数据。当订单查询工具未做字段裁剪时，服务器默认返回关联的完整客户档案，Agent 再把这些数据纳入上下文传给模型。风险在于数据暴露范围由工具返回结构决定，而非由当前任务的最小必要数据决定；任何中间环节（日志、缓存、模型服务）都可能成为额外泄露面。</p><p><strong>「架构决策」</strong> 值得在 MCP 集成评审中引入数据最小化原则：为每个工具定义最小返回字段，按角色/权限过滤敏感字段，并对返回数据做脱敏或截断。编辑建议，具体取舍（如字段级权限 vs 统一脱敏、缓存粒度）需结合业务合规要求和 Agent 实际调用链评估，原文未给出可直接采用的方案。</p><p class="tags"><strong>标签</strong>: <code class="tag">#MCP</code>, <code class="tag">#AI Agent</code>, <code class="tag">#隐私泄露</code>, <code class="tag">#数据最小化</code>, <code class="tag">#API 设计</code>, <code class="tag">#安全架构</code></p></article>
+
+
+
+
+
+
+
+
+</main>
+<footer><a href="../">← 返回全部简报</a><p>原始简报：Horizon · <code>run-20261228T014754Z-87c23ebb</code></p>
+<p>架构判断与后续建议由 Horizon 根据所提供来源生成；请结合原文证据及文中标注的不确定性阅读。</p></footer>
+</div></body></html>
