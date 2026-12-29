@@ -5,5 +5,12 @@
     "count": 3,
     "run_id": "run-20261228T072012Z-854f40f6",
     "report_sha256": "bc1404d3faec35453fb80bf4dcf35ede21cedc9b7822ba2578f7da0f4a7ef110"
+  },
+  "2026-12-29": {
+    "date": "2026-12-29",
+    "title": "Ansible Galaxy 官方注册表遭入侵，恶意集合需核查 ⭐️ 8.0/10",
+    "count": 3,
+    "run_id": "native-20261229T033300Z-fec679ea-publish",
+    "report_sha256": "48942292614ffb9bd08eec54c162ab7f86bb7eb021c89535e7b8adc9a31213b2"
   }
 }
